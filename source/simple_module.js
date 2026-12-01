@@ -22,7 +22,7 @@ $('top').prepend(landing);
 const tools=document.createElement('section');tools.id='simpleTools';tools.className='wrap';tools.setAttribute('aria-label','Browse and map options');
 for(const selector of ['.shared-range','.integrated-layers','.layer-legends'])tools.append(document.querySelector(selector));
 landing.after(tools);
-const collectionCopy=$('atlas').querySelector('.atlas-copy p');collectionCopy.textContent='The roads, pulled apart. Choose a shape to view its details, or see the ramps on the map.';
+const collectionCopy=$('atlas').querySelector('.atlas-copy p');collectionCopy.textContent='Explore the roads separately. Choose a shape to view its details, or see the ramps on the map.';
 function setSimpleNavigation(view){
  document.body.dataset.simpleView=view;
  if(view!=='overview')finishLandingDemo();else maybeStartLandingDemo();
@@ -270,7 +270,7 @@ function animateUnfold(target){
  function tick(now){
   const t=duration?Math.min(1,(now-start)/duration):1,eased=t*t*(3-2*t);
   progress=mix(from,to,eased);paintScene(progress);
-  if(t<1)animation=requestAnimationFrame(tick);else{animation=null;progress=to;paintScene(progress);paintSceneCopy();syncHash();$('simpleAnnouncement').textContent=target?`${scene.rs.length} real ramp shapes, unfolded. Choose one to take a closer look.`:'The ramps are back in their real locations.';}
+  if(t<1)animation=requestAnimationFrame(tick);else{animation=null;progress=to;paintScene(progress);paintSceneCopy();syncHash();$('simpleAnnouncement').textContent=target?`${scene.rs.length} real ramp shapes have unfolded. Choose one to take a closer look.`:'The ramps are back in their real locations.';}
  }
  if(duration)animation=requestAnimationFrame(tick);else tick(start);
 }
