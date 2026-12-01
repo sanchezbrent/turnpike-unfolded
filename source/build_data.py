@@ -16,7 +16,7 @@ specs = [
  ('6A','US 130 / Florence','Burlington','Pennsylvania Extension','95',2.2,2.9),
  ('7','US 206 / Bordentown','Burlington','Main Turnpike','95',8,8.9),
  ('7A','I-195 / Trenton / Shore points','Mercer','Main Turnpike','95',14.8,15.5),
- ('8','Routes 33 & 133 / Hightstown','Mercer','Main Turnpike','95',21.8,22.6),
+ ('8','Route 33 / Route 133 / Hightstown','Mercer','Main Turnpike','95',21.8,22.6),
  ('8A','Route 32 / Jamesburg / Cranbury','Middlesex','Main Turnpike','95',27.9,28.9),
  ('9','Route 18 / New Brunswick','Middlesex','Main Turnpike','95',37.5,38.3),
  ('10','I-287 / Route 440 / Edison','Middlesex','Main Turnpike','95',42.2,43.1),
@@ -31,7 +31,7 @@ specs = [
  ('15E','Doremus Avenue / Newark / Jersey City','Essex','Eastern Spur','95',61.3,62),
  ('15W','I-280 / Kearny / The Oranges','Hudson','Western Spur','95W',2.8,3.2),
  ('15X','Secaucus Junction','Hudson','Eastern Spur','95',65,65.6),
- ('16E–17','Routes 3 & 495 / Lincoln Tunnel / Secaucus','Hudson','Eastern Spur','95',66.9,68.2),
+ ('16E–17','Route 3 / Route 495 / Lincoln Tunnel / Secaucus','Hudson','Eastern Spur','95',66.9,68.2),
  ('16W','Route 3 / Meadowlands / Rutherford','Bergen','Western Spur','95W',6.7,7.2),
 ]
 

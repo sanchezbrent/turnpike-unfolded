@@ -8,7 +8,7 @@ adopt a favorite little road.
 
 A sister project to **[Parkway Unfolded](https://sanchezbrent.github.io/parkway-unfolded/)**.
 
-![Turnpike Unfolded preview](assets/branding/turnpike-unfolded-preview.png)
+![Turnpike Unfolded](assets/branding/Turnpike_Unfolded_Wordmark.svg)
 
 [![Project checks](https://github.com/sanchezbrent/turnpike-unfolded/actions/workflows/check.yml/badge.svg)](https://github.com/sanchezbrent/turnpike-unfolded/actions/workflows/check.yml)
 [![Code security](https://github.com/sanchezbrent/turnpike-unfolded/actions/workflows/codeql.yml/badge.svg)](https://github.com/sanchezbrent/turnpike-unfolded/actions/workflows/codeql.yml)
@@ -19,9 +19,10 @@ A sister project to **[Parkway Unfolded](https://sanchezbrent.github.io/parkway-
 | Location | Contents |
 | --- | --- |
 | [`dist/`](dist/) | Generated reader application and geometry data |
-| [`source/`](source/) | Editable page, styles, JavaScript and build scripts |
+| [`source/`](source/) | Shared sister interface, styles, modules and build scripts |
+| [`data/`](data/) | Adapted reader data, retaining all original road coordinates |
 | [`research/`](research/) | Retained NJDOT response, provenance and exit crosswalk |
-| [`assets/branding/`](assets/branding/) | Dated preview of the reader application |
+| [`assets/branding/`](assets/branding/) | Turnpike wordmark and dated reader preview |
 | [`docs/`](docs/README.md) | Development, data, editorial and maintenance guides |
 | [`scripts/`](scripts/) | Build/data checks and GitHub Pages staging |
 | [`verification/`](verification/) | Retained source baseline |
@@ -33,21 +34,23 @@ A sister project to **[Parkway Unfolded](https://sanchezbrent.github.io/parkway-
 python3 -m http.server 8000 --directory dist
 ```
 
-Open `http://localhost:8000/`. Serve the directory rather than opening the HTML
-as a local file: the application loads its included `data.json` through the
-browser. It needs no installation, API key, external font or backend.
+Open `http://localhost:8000/`, or open `dist/index.html` directly for offline
+use. The shared reader embeds its data and needs no installation, API key,
+external font or backend.
 
 ## Included
 
-- Full-corridor map, exit search and county browsing.
+- Parkway’s shared layout, animated opening example, map, search and county browsing.
 - 182 selected drawings in 25 browsing groups, including both spurs and the
   Newark Bay Extension. Every original source vertex is retained, north up.
-- Exit unfolding, selectable ramp details and three Top 10 comparisons.
-- Browser-local adoptions, nicknames, My ramps, SVG shapes and adoption papers.
+- Exit unfolding, related-shape suggestions, two-ramp comparison, selectable
+  road details and three Top 10 categories.
+- Browser-local adoptions, nicknames, My ramps, PNG ramp portraits, SVG shapes and adoption papers.
 - Editable source, inspectable data, provenance, checks and Pages deployment.
 
-Traffic and toll layers are outside this first edition. The appearance and
-interactions are being brought into closer alignment with Parkway Unfolded.
+The interface is adapted from Parkway’s current source modules, with the
+Turnpike’s own verified data and source notes. Traffic and toll controls remain
+unavailable until those layers are sourced.
 
 ## Work on the project
 

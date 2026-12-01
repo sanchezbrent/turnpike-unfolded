@@ -1,9 +1,9 @@
 """Check source-coordinate fidelity, complete selections and deploy assets."""
-import hashlib, json, math, re, subprocess, os, shutil
+import hashlib, json, math, re, subprocess, os, shutil, tempfile
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
-tracked_build_files=['dist/index.html','dist/styles.css','dist/app.js','dist/data.json','research/group-crosswalk.json','research/provenance.json']
+tracked_build_files=['dist/index.html','dist/data.json','data/study-data.json','data/county-data.json','data/superlatives-data.json','data/traffic-data.json','research/group-crosswalk.json','research/provenance.json']
 expected={name:(root/name).read_bytes() for name in tracked_build_files}
 subprocess.run([__import__('sys').executable,str(root/'source/build.py')],check=True)
 changed=[name for name,content in expected.items() if (root/name).read_bytes()!=content]
@@ -29,12 +29,26 @@ assert len(data['groups'])==25
 group_ids=[id for g in data['groups'] for id in g['records']]
 assert len(group_ids)==len(set(group_ids))==len(ids)
 assert set(group_ids)==ids
-for name in ['index.html','app.js','styles.css']:
- assert (root/'source'/name).read_bytes()==(root/'dist'/name).read_bytes()
 html=(root/'dist/index.html').read_text()
 for name in re.findall(r'(?:src|href)="([^"#]+)"',html):
  if ':' not in name: assert (root/'dist'/name).is_file(),name
 node=os.environ.get('NODE_BIN') or shutil.which('node')
 assert node, 'Node.js is required for JavaScript syntax checks; install Node.js or set NODE_BIN.'
-subprocess.run([node,'--check',str(root/'dist/app.js')],check=True)
+for name,digest in json.loads((root/'verification/context-baseline.json').read_text()).items():
+ assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest, 'Unreviewed context-source change: '+name
+study=json.loads((root/'data/study-data.json').read_text())
+assert {str(r['fid']) for r in study['records']}==ids
+for r in study['records']:
+ assert r['source_xy']==source[str(r['fid'])]['geometry']['paths'][0], 'Shared reader altered source coordinates'
+for key,name in [('study-data','study-data.json'),('county-data','county-data.json'),('superlatives-data','superlatives-data.json'),('traffic-data','traffic-data.json')]:
+ match=re.search(r'<script[^>]*id="'+key+r'"[^>]*>(.*?)</script>',html,re.S)
+ assert match and json.loads(match.group(1))==json.loads((root/'data'/name).read_text()), 'Embedded data mismatch: '+key
+with tempfile.TemporaryDirectory() as temporary:
+ for index,(attrs,code) in enumerate(re.findall(r'<script([^>]*)>(.*?)</script>',html,re.S)):
+  if 'application/json' in attrs or 'src=' in attrs:continue
+  js=Path(temporary)/('script-'+str(index)+'.js');js.write_text(code)
+  subprocess.run([node,'--check',str(js)],check=True)
+subprocess.run([node,str(root/'scripts/test_simple.js')],check=True)
+subprocess.run([node,str(root/'scripts/test_portraits.js')],check=True)
+subprocess.run([node,str(root/'scripts/test_family.js')],check=True)
 print('PASS: 182 complete source features; all 9,705 original vertices; 25 unique groups; active source roads; matching build assets; JS syntax.')

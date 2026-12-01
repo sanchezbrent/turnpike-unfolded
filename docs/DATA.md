@@ -55,3 +55,26 @@ Sources:
 
 Traffic and toll datasets have not been added. Data updates require review;
 no automatic refresh is promised.
+
+## Shared sister interface
+
+`data/study-data.json` adapts the same 182 complete source features for the
+Parkway-derived reader. Every selected XY array is checked against the retained
+source response. No Parkway road, traffic or toll record is imported. The three
+ranking categories keep the existing length/direct-distance definitions.
+
+The opening example uses Exit 15X’s four selected branches. The handpicked
+collection uses groups 15X, 8A, 11 and 14A. The additional collection takes up to
+one A-coded and B-coded source branch at each other exit, falling back to the
+first two selected source features. All 182 drawings remain available in All.
+
+County outlines were requested from NJOGIS on December 1, 2026 in EPSG:3424,
+with 1,200-foot display generalization. Assignments retain the original
+interchange groups; polygon outlines are not legal boundaries or a survey.
+The existing Parkway NJ-only coastline is retained as a display mask with its
+provenance. Geographic source coordinates support external map links only.
+Context lines keep contiguous original vertices; they are not a ramp inventory.
+
+Context sources and hashes are pinned in `verification/context-baseline.json`.
+The source module hashes and adaptation record are in
+`research/sister-interface-provenance.json`.
