@@ -1198,7 +1198,7 @@ function init() {
   $('branchDialog').addEventListener('click',e=>{if(e.target===$('branchDialog')){const b=$('branchDialog').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeDetail();}});
   for(const [id,step] of [['previousDetail',-1],['nextDetail',1]])$(id).addEventListener('click',()=>{state.detailIndex=(state.detailIndex+step+state.detailIDs.length)%state.detailIDs.length;state.trace=0;const r=byFID.get(state.detailIDs[state.detailIndex]);setGroup(r.group,{drawAtlas:false,preserveSelection:true});state.selected=r.fid;setSelectionDisplay();updateHighlight();paintDetail();});
   $('traceProgress').addEventListener('input',()=>{state.trace=Number($('traceProgress').value)/1000;updateTrace();});
-  $('saveBranch').addEventListener('click',()=>{const r=byFID.get(state.detailIDs[state.detailIndex]);saveSVG($('detailSVG'),`NJTP_${r.number}_${r.kind}_${r.direction}_${r.fid}.svg`,[r]);});
+  $('saveBranch').addEventListener('click',()=>{const r=byFID.get(state.detailIDs[state.detailIndex]);saveSVG($('detailSVG'),`NJTP_${r.number}_${r.kind}_${r.direction}_${Number(r.fid)}.svg`,[r]);});
   $('saveStage').addEventListener('click',()=>saveSVG($('mainSVG'),`NJTP_${state.group}${state.focus?'_focused':''}_interchange.svg`,state.focus?[byFID.get(state.selected)]:DATA.groups[state.group].fids.map(id=>byFID.get(id))));
   $('saveAtlas').addEventListener('click',()=>{if(atlasList.length)saveSVG($('atlasSVG'),`NJTP_${state.collection}_${atlasList.length}_${state.morph>.5?'shapes':'geography'}.svg`,atlasList);});
     $('openComparison').addEventListener('click',openComparison);$('reviewComparison').addEventListener('click',openComparison);$('closeComparison').addEventListener('click',closeComparison);
@@ -2629,7 +2629,7 @@ function renderFamily(){
  }
  content.innerHTML=`<div class="adoption-family-grid${family.length===1?' adoption-family-single':''}">${family.map(member=>{
   const r=byFID.get(member.fid);
-  return `<article class="adoption-family-card"><button class="adoption-card-portrait" data-adoption-visit="${r.fid}" aria-label="Say hello to ${esc(member.name)}, exit ${esc(r.number)}">${characterMarkup(r,{decorative:true})}</button><div class="adoption-card-copy"><span class="adoption-eyebrow">Very good little road</span><h3>${esc(member.name)}</h3><p class="adoption-card-road"><strong>Exit ${esc(r.number)} · ${esc(movement(r))}</strong><br>${esc(publicRoad(r.road))}</p><div class="adoption-card-actions"><button class="adoption-button" data-adoption-visit="${r.fid}">Say hello ♡</button><button class="text-button" data-adoption-map="${r.fid}">Find on map</button></div></div></article>`;
+  return `<article class="adoption-family-card"><button class="adoption-card-portrait" data-adoption-visit="${Number(r.fid)}" aria-label="Say hello to ${esc(member.name)}, exit ${esc(r.number)}">${characterMarkup(r,{decorative:true})}</button><div class="adoption-card-copy"><span class="adoption-eyebrow">Very good little road</span><h3>${esc(member.name)}</h3><p class="adoption-card-road"><strong>Exit ${esc(r.number)} · ${esc(movement(r))}</strong><br>${esc(publicRoad(r.road))}</p><div class="adoption-card-actions"><button class="adoption-button" data-adoption-visit="${Number(r.fid)}">Say hello ♡</button><button class="text-button" data-adoption-map="${Number(r.fid)}">Find on map</button></div></div></article>`;
  }).join('')}</div>`;
 }
 function stopZoom(){if(zoomFrame!==null)cancelAnimationFrame(zoomFrame);zoomFrame=null;$('adoptionShape').querySelector('.adoption-runner')?.remove();}
@@ -2685,7 +2685,7 @@ function findOnMap(fid){
  if(state.section&&!sectionGroups(state.section).includes(r.group)){state.section='';state.filters.group='';}
  setGroup(r.group,{drawAtlas:false});state.selected=r.fid;state.focus=false;
  switchWorkspace('explore',{scroll:true});setSelectionDisplay();updateHighlight();
- requestAnimationFrame(()=>$('branchList').querySelector(`[data-fid="${r.fid}"]`)?.focus({preventScroll:true}));
+ requestAnimationFrame(()=>$('branchList').querySelector(`[data-fid="${Number(r.fid)}"]`)?.focus({preventScroll:true}));
 }
 function certificateMarkup(r,name){
  const g=characterGeometry(r),road=publicRoad(r.road);

@@ -415,7 +415,7 @@ function renderFamily(){
  }
  content.innerHTML=`<div class="adoption-family-grid${family.length===1?' adoption-family-single':''}">${family.map(member=>{
   const r=byFID.get(member.fid);
-  return `<article class="adoption-family-card"><button class="adoption-card-portrait" data-adoption-visit="${r.fid}" aria-label="Say hello to ${esc(member.name)}, exit ${esc(r.number)}">${characterMarkup(r,{decorative:true})}</button><div class="adoption-card-copy"><span class="adoption-eyebrow">Very good little road</span><h3>${esc(member.name)}</h3><p class="adoption-card-road"><strong>Exit ${esc(r.number)} · ${esc(movement(r))}</strong><br>${esc(publicRoad(r.road))}</p><div class="adoption-card-actions"><button class="adoption-button" data-adoption-visit="${r.fid}">Say hello ♡</button><button class="text-button" data-adoption-map="${r.fid}">Find on map</button></div></div></article>`;
+  return `<article class="adoption-family-card"><button class="adoption-card-portrait" data-adoption-visit="${Number(r.fid)}" aria-label="Say hello to ${esc(member.name)}, exit ${esc(r.number)}">${characterMarkup(r,{decorative:true})}</button><div class="adoption-card-copy"><span class="adoption-eyebrow">Very good little road</span><h3>${esc(member.name)}</h3><p class="adoption-card-road"><strong>Exit ${esc(r.number)} · ${esc(movement(r))}</strong><br>${esc(publicRoad(r.road))}</p><div class="adoption-card-actions"><button class="adoption-button" data-adoption-visit="${Number(r.fid)}">Say hello ♡</button><button class="text-button" data-adoption-map="${Number(r.fid)}">Find on map</button></div></div></article>`;
  }).join('')}</div>`;
 }
 function stopZoom(){if(zoomFrame!==null)cancelAnimationFrame(zoomFrame);zoomFrame=null;$('adoptionShape').querySelector('.adoption-runner')?.remove();}
@@ -471,7 +471,7 @@ function findOnMap(fid){
  if(state.section&&!sectionGroups(state.section).includes(r.group)){state.section='';state.filters.group='';}
  setGroup(r.group,{drawAtlas:false});state.selected=r.fid;state.focus=false;
  switchWorkspace('explore',{scroll:true});setSelectionDisplay();updateHighlight();
- requestAnimationFrame(()=>$('branchList').querySelector(`[data-fid="${r.fid}"]`)?.focus({preventScroll:true}));
+ requestAnimationFrame(()=>$('branchList').querySelector(`[data-fid="${Number(r.fid)}"]`)?.focus({preventScroll:true}));
 }
 function certificateMarkup(r,name){
  const g=characterGeometry(r),road=publicRoad(r.road);

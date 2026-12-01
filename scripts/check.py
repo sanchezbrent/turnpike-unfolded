@@ -50,4 +50,5 @@ with tempfile.TemporaryDirectory() as temporary:
   subprocess.run([node,'--check',str(js)],check=True)
 subprocess.run([node,str(root/'scripts/test_simple.js')],check=True)
 subprocess.run([node,str(root/'scripts/test_portraits.js')],check=True)
+subprocess.run([node,str(root/'scripts/test_family.js')],check=True)
 print('PASS: 182 complete source features; all 9,705 original vertices; 25 unique groups; active source roads; matching build assets; JS syntax.')

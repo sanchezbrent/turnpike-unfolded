@@ -638,7 +638,7 @@ function init() {
   $('branchDialog').addEventListener('click',e=>{if(e.target===$('branchDialog')){const b=$('branchDialog').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeDetail();}});
   for(const [id,step] of [['previousDetail',-1],['nextDetail',1]])$(id).addEventListener('click',()=>{state.detailIndex=(state.detailIndex+step+state.detailIDs.length)%state.detailIDs.length;state.trace=0;const r=byFID.get(state.detailIDs[state.detailIndex]);setGroup(r.group,{drawAtlas:false,preserveSelection:true});state.selected=r.fid;setSelectionDisplay();updateHighlight();paintDetail();});
   $('traceProgress').addEventListener('input',()=>{state.trace=Number($('traceProgress').value)/1000;updateTrace();});
-  $('saveBranch').addEventListener('click',()=>{const r=byFID.get(state.detailIDs[state.detailIndex]);saveSVG($('detailSVG'),`NJTP_${r.number}_${r.kind}_${r.direction}_${r.fid}.svg`,[r]);});
+  $('saveBranch').addEventListener('click',()=>{const r=byFID.get(state.detailIDs[state.detailIndex]);saveSVG($('detailSVG'),`NJTP_${r.number}_${r.kind}_${r.direction}_${Number(r.fid)}.svg`,[r]);});
   $('saveStage').addEventListener('click',()=>saveSVG($('mainSVG'),`NJTP_${state.group}${state.focus?'_focused':''}_interchange.svg`,state.focus?[byFID.get(state.selected)]:DATA.groups[state.group].fids.map(id=>byFID.get(id))));
   $('saveAtlas').addEventListener('click',()=>{if(atlasList.length)saveSVG($('atlasSVG'),`NJTP_${state.collection}_${atlasList.length}_${state.morph>.5?'shapes':'geography'}.svg`,atlasList);});
     $('openComparison').addEventListener('click',openComparison);$('reviewComparison').addEventListener('click',openComparison);$('closeComparison').addEventListener('click',closeComparison);
