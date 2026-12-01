@@ -6,7 +6,8 @@ root=Path(__file__).resolve().parents[1]
 tracked_build_files=['dist/index.html','dist/styles.css','dist/app.js','dist/data.json','research/group-crosswalk.json','research/provenance.json']
 expected={name:(root/name).read_bytes() for name in tracked_build_files}
 subprocess.run([__import__('sys').executable,str(root/'source/build.py')],check=True)
-assert all((root/name).read_bytes()==content for name,content in expected.items()), 'Generated files differ; rebuild and commit the result.'
+changed=[name for name,content in expected.items() if (root/name).read_bytes()!=content]
+assert not changed, 'Generated files differ; rebuild and commit: '+', '.join(changed)
 data=json.loads((root/'dist/data.json').read_text())
 baseline=json.loads((root/'verification/source-baseline.json').read_text())
 for key in ['source_sha256','record_count','vertex_count','group_count']:
