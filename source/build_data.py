@@ -54,11 +54,11 @@ for f in features:
  paths=f.get('geometry',{}).get('paths',[])
  if not paths: continue
  pts=[p for path in paths for p in path]
- length=sum(math.dist(p[:2],q[:2]) for path in paths for p,q in zip(path,path[1:]))
- chord=sum(math.dist(path[0][:2],path[-1][:2]) for path in paths if len(path)>1)
+ length=round(sum(math.dist(p[:2],q[:2]) for path in paths for p,q in zip(path,path[1:])),6)
+ chord=round(sum(math.dist(path[0][:2],path[-1][:2]) for path in paths if len(path)>1),6)
  rec=dict(id=str(a['OBJECTID']),group=groups[idx]['id'],sri=sri,sourceName=a['SLD_NAME'],
           paths=[[[p[0],p[1]] for p in path] for path in paths],vertices=len(pts),length=length,
-          extra=(length/chord-1)*100 if chord>0 else None,
+          extra=round((length/chord-1)*100,9) if chord>0 else None,
           bounds=[min(p[0] for p in pts),min(p[1] for p in pts),max(p[0] for p in pts),max(p[1] for p in pts)])
  records.append(rec);groups[idx]['records'].append(rec['id'])
  assignments.append(dict(id=rec['id'],sri=sri,parent_milepost=mp,group=rec['group'],source_name=rec['sourceName']))

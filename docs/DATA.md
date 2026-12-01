@@ -30,7 +30,9 @@ that cross boundaries. Drawings are unique in the full collection.
 
 ## Comparisons
 
-Length follows the supplied line. Extra distance compares that length with
+Length follows the supplied line. Derived lengths are rounded to one millionth
+of a foot and percentages to nine decimal places for portable builds; source
+coordinates are never rounded. Extra distance compares that length with
 the straight distance between endpoints, as a percentage above the straight
 distance. Rankings describe these selected shapes, not safety, design quality,
 congestion or travel time. Drawings are individually enlarged to fit.
