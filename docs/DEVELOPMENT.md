@@ -1,13 +1,16 @@
 # Development
 
-Edit `source/index.html`, `source/styles.css` and `source/app.js`. Rebuild with
+Edit `source/template.html`, the `source/*_module.js` files and
+`source/*_styles.css` files. Rebuild with
 `python3 source/build.py`, then run `python3 scripts/check.py`. Commit source
 and generated `dist/` files together.
 
 Builds need Python 3. Checks also need Node.js on `PATH`, or `NODE_BIN` set to
 its executable. No package installation is required.
 
-`source/build_data.py` selects complete features from the retained NJDOT
+The build creates the retained collection, adapts it to the sister interface
+schema with `source/build_sister_data.py`, then embeds its data and modules into
+`dist/index.html`. `source/build_data.py` selects complete features from the retained NJDOT
 response. Its milepost windows and exceptions produce an inspectable crosswalk
 and provenance. Read [Data and methods](DATA.md) before changing it.
 
