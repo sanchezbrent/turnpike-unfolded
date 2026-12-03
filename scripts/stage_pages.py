@@ -8,3 +8,6 @@ if target.exists():shutil.rmtree(target)
 shutil.copytree(root/'dist',target)
 (target/'.nojekyll').touch()
 print('Staged _site/')
+
+# Keep old bookmarks usable after the two readers move to one project.
+shutil.copy2(root/'redirect.html', target/'index.html')
